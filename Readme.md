@@ -18,6 +18,32 @@ A arquitetura de firmware foi estruturada para ser reativa a eventos de hardware
 ### 1. Máquinas de Estado Finito (FSM)
 Ambos os nós operam sob Máquinas de Estado Finito. A transição de estados é engatilhada pelas variações lógicas dos pinos de controle e timers, eliminando o uso de funções de atraso bloqueante e permitindo o livre processamento do microcontrolador entre os ciclos de clock.
 
+```mermaid
+stateDiagram-v2
+    direction TB
+    [*] --> TX_OCIOSO
+    
+    TX_OCIOSO --> TX_ESPERANDO_CTS : Serial.available() > 0<br/>(RTS = HIGH)
+    
+    TX_ESPERANDO_CTS --> TX_TRANSMITINDO : CTS == HIGH<br/>(Inicia Timer e Clock)
+    
+    TX_TRANSMITINDO --> TX_FINALIZANDO : Bits Enviados == 9<br/>(Para Timer, RTS = LOW)
+    
+    TX_FINALIZANDO --> TX_OCIOSO : CTS == LOW<br/>(Fim da Transação)
+```
+
+```mermaid
+stateDiagram-v2
+    direction TB
+    [*] --> RX_OCIOSO
+    
+    RX_OCIOSO --> RX_RECEBENDO : RTS == HIGH<br/>(CTS = HIGH)
+    
+    RX_RECEBENDO --> RX_VALIDANDO : RTS == LOW<br/>(Fim da Sequência de Clock)
+    
+    RX_VALIDANDO --> RX_OCIOSO : Verifica Paridade<br/>Imprime no Serial<br/>(CTS = LOW)
+```
+
 ### 2. Sincronização e Prevenção de Clock Drift
 Para anular o risco de clock drift inerente a sistemas com múltiplos osciladores independentes, adotamos uma abordagem centralizada:
 * **O Emissor (Mestre):** Utiliza interrupções de hardware via `Temporizador.h` (Timer1) para ditar a taxa de transmissão. A comutação da linha de dados ocorre sistematicamente na borda de descida do sinal de clock para garantir a estabilização elétrica.
