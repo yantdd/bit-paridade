@@ -4,16 +4,16 @@
 #define TX_RTS 8   
 #define TX_CTS 9   
 #define TX_CLK 10  
-#define TX_DATA 11 
+#define TX_DATA 13 //11 
 
 // Pinos do Receptor (RX)
 #define RX_RTS 4   
 #define RX_CTS 5   
 #define RX_CLK 6   
-#define RX_DATA 7  
+#define RX_DATA 13 //7  
 
 // Configurações de velocidade
-#define BAUD_RATE 100 
+#define BAUD_RATE 1 //100 
 #define HALF_BAUD 1000/(2*BAUD_RATE)
 
 #define BAUD_SERIAL 9600
