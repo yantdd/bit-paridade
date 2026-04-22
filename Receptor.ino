@@ -1,7 +1,7 @@
 #define RX_RTS 4   // Entrada: Lê o RTS do emissor
 #define RX_CTS 5   // Saída: Clear to Send
 #define RX_CLK 6   // Entrada: Lê o Clock do emissor
-#define RX_DATA 7  // Entrada: Lê os Dados
+#define RX_DATA 13  // 7 Entrada: Lê os Dados
 
 #define BAUD_SERIAL 9600
 
