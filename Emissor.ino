@@ -3,9 +3,9 @@
 #define TX_RTS 8   // Saída: Request to Send
 #define TX_CTS 9   // Entrada: Clear to Send
 #define TX_CLK 10  // Saída: Clock gerado pelo Timer
-#define TX_DATA 11 // Saída: Linha de Dados
+#define TX_DATA 13 // 11 Saída: Linha de Dados
 
-#define BAUD_RATE 100 
+#define BAUD_RATE 1 //100 
 #define HALF_BAUD 1000/(2*BAUD_RATE)
 
 #define BAUD_SERIAL 9600
